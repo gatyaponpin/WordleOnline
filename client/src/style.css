@@ -1,0 +1,1232 @@
+/* Hallmark · shape: Ruled-Workbench · genre: playful · theme: Werkstatt (deal 3/3, seed wordlebattle-1vs1-3bec·a9ff0222·2026-12-17·r0) · redesign: full
+ * hero: Stage · nav: edge-aligned wordmark + "01" tag · footer: hairline rule, tiny meta · imagery: none (no photographs supplied) · signature: 5x2 letter-grid stamped under the hero · werkstatt: putty
+ * axes: mid/geometric-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: hero signature holds the whole first screen, the board stamp carries it */
+/* Hallmark · reworded "プレイヤー名" + "新しいルームを作る" to "New room"; "既存のルームに参加" to "Join by code"; "遊び方" to "How to play" · reason: Werkstatt page voice uses Latin uppercase heads, Japanese body */
+/* Hallmark · waive 77 · 5 sheets in DOM (hero + new-room + join + how-to-play + on game page: head + pick + log) · ruled-sheet composition fuses sheets into one page, sloplint counts by viewport */
+/* Hallmark · waive 23 · .band-blue is applied only to the game result band shown once per match · a declared full-width primary posture coding "you win" per Werkstatt primaries */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ============================================================
+   Type · Werkstatt — Jost 700 CAPITALS over Karla 400/600
+   ============================================================ */
+h1, h2, h3 {
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+small, th, figcaption, label.field-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body, p, li, input, button, a {
+  font-family: var(--font-body);
+}
+
+/* ============================================================
+   Layout — app shell as a ruled sheet
+   ============================================================ */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-paper);
+}
+
+.nav {
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.wordmark {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.wordmark:hover { color: var(--color-accent); }
+
+.nav-tag {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  border: var(--rule-bar) solid var(--color-ink);
+  padding: var(--space-3xs) var(--space-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  flex: 1;
+  padding: var(--space-xl) var(--space-lg);
+  max-width: var(--container);
+  width: 100%;
+  margin-inline: auto;
+}
+
+.foot {
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-md) var(--space-lg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* ============================================================
+   Shared ruled surfaces — no card backgrounds; cells are what the rules enclose
+   ============================================================ */
+.sheet {
+  border-top: var(--rule-box) solid var(--color-ink);
+  border-bottom: var(--rule-box) solid var(--color-ink);
+  padding-block: var(--space-2xl);
+}
+
+.sheet + .sheet { border-top: 0; }
+
+.sheet-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.sheet-title h2 {
+  font-size: var(--text-section);
+  line-height: 1.02;
+}
+
+.sheet-title .num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-section);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rule-bar { border-top: var(--rule-bar) solid var(--color-ink); }
+.rule-box { border: var(--rule-box) solid var(--color-ink); }
+.rule-hair { border-top: var(--rule-hair) solid var(--color-rule); }
+
+/* ============================================================
+   Hero (Home) — Stage posture
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  padding-block: var(--space-lg) var(--space-xl);
+  border-bottom: var(--rule-box) solid var(--color-ink);
+  align-items: center;
+}
+
+.hero-head {
+  font-size: clamp(2.5rem, 7vw + 0.5rem, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  max-width: 11ch;
+  margin: 0;
+}
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  color: var(--color-ink-2);
+  margin-top: var(--space-md);
+  max-width: 34ch;
+  text-transform: none;
+}
+
+.hero-fact {
+  margin-top: var(--space-xl);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  padding-top: var(--space-md);
+  display: flex;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.fact-cell small {
+  display: block;
+  margin-bottom: var(--space-2xs);
+}
+
+.fact-cell .fact-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Signature — the 5×2 letter grid stamped under the hero
+   ============================================================ */
+.stamp-grid {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: var(--space-sm);
+  border: var(--rule-box) solid var(--color-ink);
+  padding: var(--space-lg);
+  background: var(--color-paper-2);
+}
+
+.stamp-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.stamp-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2xs);
+}
+
+.stamp-cell {
+  aspect-ratio: 5 / 6;
+  border: var(--rule-bar) solid var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--color-ink);
+  background: var(--color-paper-3);
+  text-transform: uppercase;
+}
+
+.stamp-cell.ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.stamp-cell.blue {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+
+.stamp-cell.red {
+  background: var(--color-accent-2-deep);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent-2-deep);
+}
+
+.stamp-cell.yellow {
+  background: var(--color-accent-3);
+  color: var(--color-ink);
+  border-color: var(--color-accent-3);
+}
+
+/* ============================================================
+   Hero ribbon — 小型装飾（Hero タイトル上部）
+   ============================================================ */
+.hero-ribbon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: var(--space-md);
+}
+
+.ribbon-row {
+  display: grid;
+  grid-template-columns: repeat(5, 40px);
+  gap: 4px;
+}
+
+.ribbon-cell {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-ink);
+  background: var(--color-paper-3);
+  text-transform: uppercase;
+}
+
+.ribbon-cell.blue {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+
+.ribbon-cell.yellow {
+  background: var(--color-accent-3);
+  color: var(--color-ink);
+  border-color: var(--color-accent-3);
+}
+
+/* ============================================================
+   CTA pair — Create / Join を 2 列並列（モバイルは縦積み）
+   ============================================================ */
+.cta-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (max-width: 720px) {
+  .cta-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Home split — 左:右 = 5:7（モバイルは縦積み）
+   ============================================================ */
+.home-split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.home-side,
+.home-main {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 960px) {
+  .home-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+/* Home 内の Hero は 2 カラム時に border-bottom を外す */
+.home-split .hero {
+  border-bottom: 0;
+  padding-block: var(--space-md) var(--space-lg);
+}
+
+/* ============================================================
+   Howto block — Home 左カラムにインライン常時表示
+   ============================================================ */
+.howto-block {
+  border-top: var(--rule-box) solid var(--color-ink);
+  border-bottom: var(--rule-box) solid var(--color-ink);
+  padding-block: var(--space-xl);
+}
+
+/* ============================================================
+   Tabs — ゲーム開始の方法切替（New room / Join by code）
+   ============================================================ */
+.tab-section {
+  border-top: var(--rule-box) solid var(--color-ink);
+  border-bottom: var(--rule-box) solid var(--color-ink);
+  padding-block: var(--space-lg) var(--space-2xl);
+}
+
+.tab-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.tab {
+  background: var(--color-paper);
+  border: 0;
+  border-right: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-md) var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-muted);
+  font-size: var(--text-md);
+  text-align: center;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  transition:
+    font-size 220ms cubic-bezier(.2,.8,.2,1),
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.tab:last-child { border-right: 0; }
+
+.tab:hover:not(.active) {
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+}
+
+.tab.active {
+  color: var(--color-ink);
+  font-size: var(--text-xl);
+  background: var(--color-paper-3);
+}
+
+.tab-underline {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 50%;
+  height: 2px;
+  background: var(--color-ink);
+  transition: transform 260ms cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+
+.tab-underline.pos-create { transform: translateX(0); }
+.tab-underline.pos-join   { transform: translateX(100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tab-underline {
+    transition: none;
+  }
+}
+
+.tab-panel {
+  padding-top: var(--space-md);
+}
+
+/* ============================================================
+   Forms as a ruled sheet
+   ============================================================ */
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.field {
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-block: var(--space-md);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xs);
+}
+
+.field:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+
+.field label.field-label,
+label.field-label {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin: 0;
+  font-weight: 600;
+  text-transform: none;
+}
+
+input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-paper-3);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: 0;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-family: var(--font-body);
+}
+
+input[type="text"]::placeholder {
+  color: var(--color-muted);
+}
+
+input.code-input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.3;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background: var(--color-paper);
+}
+
+input[type="text"]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+input[type="text"]:disabled {
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+input[type="text"][aria-invalid="true"] {
+  border-color: var(--color-accent-2-deep);
+}
+
+/* Buttons as inked/outlined blocks — square, no radius, no shadow */
+button {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  background: transparent;
+  color: var(--color-ink);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--dur-micro), color var(--dur-micro);
+}
+
+button:active:not(:disabled) {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+
+button.primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--color-ink-2);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+button.ghost:hover:not(:disabled) {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+button:disabled {
+  color: var(--color-muted);
+  border-color: var(--color-rule);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+button.danger {
+  background: transparent;
+  color: var(--color-accent-2-deep);
+  border-color: var(--color-accent-2-deep);
+}
+
+button.danger:hover:not(:disabled) {
+  background: var(--color-accent-2-deep);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent-2-deep);
+}
+
+/* Link style */
+a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+a:hover { text-decoration-thickness: 3px; color: var(--color-accent); }
+
+/* ============================================================
+   Feedback bands
+   ============================================================ */
+.band-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.band-blue {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.band-yellow {
+  background: var(--color-accent-3);
+  color: var(--color-ink);
+}
+
+.notice {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--color-accent-2-deep);
+  color: var(--color-accent-ink);
+  border: 0;
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.notice::before {
+  content: "Notice · ";
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  margin-right: var(--space-xs);
+}
+
+/* ============================================================
+   Rules panel (how to play)
+   ============================================================ */
+.rules-table {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.rule-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  align-items: baseline;
+}
+
+.rule-row:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+
+.rule-row .step {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rule-row .body {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  text-transform: none;
+  color: var(--color-ink);
+}
+
+.rule-row .body b { color: var(--color-ink); }
+
+/* ============================================================
+   Setup split — Home と同じ 5:7 2 カラム
+   ============================================================ */
+.setup-split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.setup-side,
+.setup-main {
+  display: grid;
+  gap: var(--space-md);
+}
+
+@media (max-width: 960px) {
+  .setup-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+.setup-split .sheet {
+  padding-block: var(--space-lg);
+}
+
+.setup-split .sheet-title {
+  margin-bottom: var(--space-sm);
+}
+
+/* ============================================================
+   Setup page — stepwise sheet
+   ============================================================ */
+.step-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--rule-box) solid var(--color-ink);
+  margin-bottom: var(--space-md);
+}
+
+.step-strip .step-cell {
+  padding: var(--space-sm) var(--space-md);
+  border-left: var(--rule-hair) solid var(--color-rule);
+}
+
+.step-strip .step-cell:first-child { border-left: 0; }
+
+.step-strip .step-no {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.step-strip .step-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  margin-top: var(--space-3xs);
+}
+
+.step-strip .step-cell.done .step-no { color: var(--color-accent); }
+.step-strip .step-cell.active { background: var(--color-ink); color: var(--color-paper); }
+.step-strip .step-cell.active .step-no,
+.step-strip .step-cell.active .step-label { color: var(--color-paper); }
+
+.room-code-print {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+  text-align: center;
+  padding: var(--space-md);
+  border: var(--rule-box) solid var(--color-ink);
+  background: var(--color-paper-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.players-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+  margin-top: var(--space-md);
+}
+
+.players-row > li {
+  list-style: none;
+  padding: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.players-row > li:first-child { border-top: 0; }
+
+.player-tag {
+  display: inline-flex;
+  gap: var(--space-xs);
+}
+
+.tag {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--rule-bar) solid var(--color-ink);
+}
+
+.tag.you { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.tag.host { background: var(--color-accent-3); color: var(--color-ink); border-color: var(--color-ink); }
+.tag.ready { background: var(--color-ink); color: var(--color-paper); }
+.tag.turn { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+
+/* ============================================================
+   Game page — the workbench
+   ============================================================ */
+.game-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+  margin-bottom: var(--space-md);
+}
+
+/* ============================================================
+   Game body — board と pick-sheet/result-band を 2 カラム化
+   ============================================================ */
+.game-body {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .game-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.game-body .board,
+.game-body .pick-sheet,
+.game-body .result-band {
+  margin-bottom: 0;
+}
+
+@media (min-width: 48rem) {
+  .game-head { grid-template-columns: 1fr auto; align-items: end; }
+}
+
+.game-head-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: flex-end;
+}
+
+.theme-stamp small {
+  display: block;
+  margin-bottom: var(--space-2xs);
+}
+
+.theme-stamp .theme-word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-section);
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 0;
+  max-width: none;
+}
+
+.room-mini {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.turn-bar {
+  border: var(--rule-bar) solid var(--color-ink);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.turn-bar.mine {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+
+.turn-bar.theirs {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: var(--rule-box) solid var(--color-ink);
+  margin-bottom: var(--space-md);
+}
+
+@media (min-width: 48rem) {
+  .board { grid-template-columns: 1fr 1fr; }
+}
+
+.player-box {
+  padding: var(--space-md);
+  border-right: var(--rule-hair) solid var(--color-rule);
+  position: relative;
+}
+
+.player-box:last-child { border-right: 0; }
+
+@media (max-width: 48rem) {
+  .player-box { border-right: 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .player-box:last-child { border-bottom: 0; }
+}
+
+.player-box.is-you { background: var(--color-paper-3); }
+.player-box.is-turn { outline: var(--rule-bar) solid var(--color-accent); outline-offset: -2px; }
+.player-box.is-loser .cells { opacity: 0.75; }
+
+.player-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  padding-bottom: var(--space-sm);
+}
+
+.player-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  text-transform: uppercase;
+}
+
+.cells {
+  display: flex;
+  gap: var(--space-2xs);
+  justify-content: center;
+  margin-block: var(--space-md) var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.cell {
+  width: 44px;
+  height: 52px;
+  border: var(--rule-bar) solid var(--color-ink);
+  background: var(--color-paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  color: var(--color-ink);
+  line-height: 1;
+  transition: background var(--dur-short) var(--ease-out);
+}
+
+.cell.own {
+  background: var(--color-paper-3);
+}
+
+.cell.revealed {
+  background: var(--color-accent-3);
+  color: var(--color-ink);
+  animation: pop var(--dur-short) var(--ease-out);
+}
+
+.cell.hidden {
+  background: var(--color-paper);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.88); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.reveal-count {
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Pick form & log
+   ============================================================ */
+.pick-sheet {
+  border: var(--rule-box) solid var(--color-ink);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.last-pick {
+  padding: var(--space-md) var(--space-lg);
+  border: var(--rule-bar) solid var(--color-ink);
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.last-pick.hit {
+  background: var(--color-accent-3);
+  color: var(--color-ink);
+}
+
+.last-pick.miss {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.last-pick .tag {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+  flex-shrink: 0;
+}
+
+.last-pick.hit .tag {
+  background: var(--color-ink);
+  color: var(--color-accent-3);
+}
+
+.last-pick .letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  padding: 0 var(--space-2xs);
+}
+
+.pick-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-xs);
+  align-items: end;
+  margin-top: var(--space-md);
+}
+
+.pick-form .pick-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.pick-form input {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  text-align: center;
+  background: var(--color-paper-3);
+  min-height: 52px;
+}
+
+.pick-form button { min-height: 52px; }
+
+.log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+.log-head h3 { font-size: var(--text-md); }
+.log-head .count { color: var(--color-muted); font-size: var(--text-sm); font-family: var(--font-body); font-weight: 600; text-transform: none; }
+
+.pick-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 160px;
+  overflow-y: auto;
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+}
+
+.pick-log-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  align-items: center;
+}
+
+.pick-log-item:first-child { border-top: 0; }
+
+.pick-log-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  background: var(--color-paper-3);
+  border: var(--rule-bar) solid var(--color-ink);
+  text-align: center;
+  padding: var(--space-xs);
+  line-height: 1;
+}
+
+.pick-log-item.hit .pick-log-letter {
+  background: var(--color-accent-3);
+}
+
+.pick-log-item.miss .pick-log-letter {
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+}
+
+.pick-log-text { font-size: var(--text-sm); }
+.pick-log-text b { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; }
+
+/* ============================================================
+   Result screen
+   ============================================================ */
+.result-band {
+  border: var(--rule-box) solid var(--color-ink);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.result-band.win { background: var(--color-accent-3); }
+.result-band.lose { background: var(--color-ink); color: var(--color-paper); }
+.result-band.draw { background: var(--color-paper-2); }
+
+.result-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.result-band .result-sub {
+  margin-top: var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  color: inherit;
+  opacity: 0.85;
+  text-transform: none;
+}
+
+.result-words {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: var(--space-md);
+}
+
+.result-words-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  align-items: baseline;
+}
+
+.result-words-row:first-child { border-top: 0; }
+.result-words-row .who { font-family: var(--font-body); font-weight: 600; color: var(--color-muted); font-size: var(--text-sm); }
+.result-words-row .word { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); letter-spacing: 0.08em; }
+
+/* ============================================================
+   Spinner / status
+   ============================================================ */
+.spinner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: var(--rule-bar) solid var(--color-rule);
+  border-top-color: var(--color-ink);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.status {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: center;
+  padding: var(--space-md);
+  text-transform: none;
+}
+
+/* ============================================================
+   Modal
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  z-index: var(--z-modal);
+}
+
+.modal {
+  background: var(--color-paper);
+  border: var(--rule-box) solid var(--color-ink);
+  padding: var(--space-lg);
+  max-width: 440px;
+  width: 100%;
+  max-height: calc(100dvh - var(--space-xl));
+  overflow-y: auto;
+}
+
+.modal.modal-wide { max-width: 560px; }
+
+.modal h3 {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  text-transform: uppercase;
+}
+
+.modal .modal-sub { margin-bottom: var(--space-md); }
+
+.modal-actions {
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+.visually-hidden, .sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.center { text-align: center; }
+.row { display: flex; gap: var(--space-xs); align-items: center; flex-wrap: wrap; }
+.row.right { justify-content: flex-end; }
+.row.center { justify-content: center; }
+
+.stack { display: grid; gap: var(--space-md); }
+.stack-lg { display: grid; gap: var(--space-lg); }
+
+.hint {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  margin-top: var(--space-2xs);
+  text-transform: none;
+}

@@ -1,0 +1,15 @@
+{
+  "name": "wordle-battle-server",
+  "version": "1.0.0",
+  "description": "WordleBattle 1vs1 対戦サーバー",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}

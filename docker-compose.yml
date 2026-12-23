@@ -1,0 +1,12 @@
+# バックエンド（Socket.io サーバー）のみを Docker で起動する。
+# フロントエンド（Vue3/Vite）は静的ビルドして CDN 等にデプロイする前提。
+services:
+  server:
+    build:
+      context: ./server
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
